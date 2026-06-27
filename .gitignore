@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+cosign.key
+*.egg-info/
+dist/
+build/
