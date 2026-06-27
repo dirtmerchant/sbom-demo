@@ -31,9 +31,9 @@ diff-sbom:
 	@echo "  │        SBOM DIFF · baseline → agent          │"
 	@echo "  └──────────────────────────────────────────────┘"
 	@echo ""
-	@jq -r '.components | sort_by(.name) | .[].name + "@" + .version' \
+	@jq -r '.components | sort_by(.name) | .[] | (.name + "@" + .version)' \
 		sbom/baseline.bom.json > /tmp/sbom-baseline.txt
-	@jq -r '.components | sort_by(.name) | .[].name + "@" + .version' \
+	@jq -r '.components | sort_by(.name) | .[] | (.name + "@" + .version)' \
 		sbom/agent.bom.json > /tmp/sbom-agent.txt
 	@echo "  Both BOMs: CycloneDX v1.6 — VALID"
 	@echo ""
